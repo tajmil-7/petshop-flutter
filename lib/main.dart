@@ -22,7 +22,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    //   return MaterialApp(debugShowCheckedModeBanner: false, home: MyCartPage(title_text: 'My Cart',));
+    //   return MaterialApp(debugShowCheckedModeBanner: false, home: MyCartPage(title_text: 'My Cart demo',));
     //
     return MaterialApp(
       debugShowCheckedModeBanner: false,
