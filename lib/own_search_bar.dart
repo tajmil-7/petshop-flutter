@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class SearchBar extends StatefulWidget {
+class OwnSearchBar extends StatefulWidget {
   const new({super.key});
 
   @override
-  State<SearchBar> createState() => _SearchBarState();
+  State<OwnSearchBar> createState() => _SearchBarState();
 }
 
-class _SearchBarState extends State<SearchBar> {
+class _SearchBarState extends State<OwnSearchBar> {
   @override
   Widget build(BuildContext context) {
     return Container(

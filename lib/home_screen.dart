@@ -12,6 +12,51 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  List productData =[
+    {'name' : 'Cat Food',
+      'assetimg': 'assets/images/con_1.png',
+      'Price': '\$ 3.99'
+    },
+    {'name' : 'Cat Food',
+      'assetimg': 'assets/images/con_2.png',
+      'Price': '\$ 3.99'
+    },
+    {'name' : 'Cat Food',
+      'assetimg': 'assets/images/con_3.png',
+      'Price': '\$ 3.99'
+    },
+    {'name' : 'Cat Food',
+      'assetimg': 'assets/images/con_4.png',
+      'Price': '\$ 3.99'
+    },
+    {'name' : 'Cat Food',
+      'assetimg': 'assets/images/con_5.png',
+      'Price': '\$ 3.99'
+    },
+    {'name' : 'Cat Food',
+      'assetimg': 'assets/images/con_6.png',
+      'Price': '\$ 3.99'
+    },
+    {'name' : 'Cat Food',
+      'assetimg': 'assets/images/con_7.png',
+      'Price': '\$ 3.99'
+    },
+    {'name' : 'Cat Food',
+      'assetimg': 'assets/images/con_8.png',
+      'Price': '\$ 3.99'
+    },
+    {'name' : 'Cat Food',
+      'assetimg': 'assets/images/con_9.png',
+      'Price': '\$ 3.99'
+    },
+    {'name' : 'Cat Food',
+      'assetimg': 'assets/images/con_10.png',
+      'Price': '\$ 3.99'
+    }
+
+  ];
+ 
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -294,35 +339,20 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
+                  child: Column(
                     children: [
-                      ProductContainer(
-                        name: 'CatFood Wiskars',
-                        assetimg: 'assets/images/con_1.png',
-                        Price: '\$3.99',
-                      ),
-                      ProductContainer(
-                        name: 'DogFood Pedigree',
-                        assetimg: 'assets/images/con_2.png',
-                        Price: '\$4.99',
-                      ),
-                    ],
-                  ),
-                ),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      ProductContainer(
-                        name: 'CatFood Wiskars',
-                        assetimg: 'assets/images/con_1.png',
-                        Price: '\$3.99',
-                      ),
-                      ProductContainer(
-                        name: 'DogFood Pedigree',
-                        assetimg: 'assets/images/con_2.png',
-                        Price: '\$4.99',
+                      // ... your treat chips and "Popular Products" row ...
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: productData.length,
+                        itemBuilder: (context,index) {
+                          return ProductContainer(
+                            name: productData[index]['name'],
+                            assetimg: productData[index]['assetimg'],
+                            Price: productData[index]['Price'],
+                          );
+                        },
                       ),
                     ],
                   ),

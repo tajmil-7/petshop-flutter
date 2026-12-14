@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 class ProductContainer extends StatefulWidget {
-  new({super.key,required this.name,required this.assetimg,required this.Price});
+  new({
+    super.key,
+    required this.name,
+    required this.assetimg,
+    required this.Price,
+  });
   final String name;
   final String assetimg;
   final String Price;
@@ -23,7 +28,7 @@ class _ProductContainerState extends State<ProductContainer> {
         width: width / 2,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          color: const Color.fromARGB(255, 237, 238, 206),
+          color: const Color.fromARGB(255, 255, 255, 255),
         ),
         child: Stack(
           children: [
@@ -37,14 +42,11 @@ class _ProductContainerState extends State<ProductContainer> {
                     child: Container(
                       height: 200,
                       decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 197, 194, 194),
+                        color: const Color.fromARGB(255, 236, 232, 232),
 
                         borderRadius: BorderRadius.circular(15),
                       ),
-                      child: Image.asset(
-                        widget.assetimg,
-                        height: 100,
-                      ),
+                      child: Image.asset(widget.assetimg, height: 100),
                     ),
                   ),
                   Text(widget.name),
@@ -82,14 +84,17 @@ class _ProductContainerState extends State<ProductContainer> {
             Positioned(
               bottom: 8,
               right: 15,
-              child: Container(
-                height: 40,
-                width: 40,
-                decoration: BoxDecoration(
-                  color: const Color.fromARGB(255, 11, 134, 77),
-                  borderRadius: BorderRadius.circular(20),
+              child: GestureDetector(
+                onTap: () => {},
+                child: Container(
+                  height: 40,
+                  width: 40,
+                  decoration: BoxDecoration(
+                    color: const Color.fromARGB(255, 11, 134, 77),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Icon(Icons.add),
                 ),
-                child: Icon(Icons.add),
               ),
             ),
           ],

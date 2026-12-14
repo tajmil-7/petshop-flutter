@@ -50,7 +50,9 @@ class _MyCartPageState extends State<MyCartPage> {
                   Tab(text: 'Payment',),
                 ]
                 ),),
-            body:TabBarView(children: 
+            body:TabBarView(
+              physics: NeverScrollableScrollPhysics(),
+              children: 
             [
               CartPage(),
               DeliveryPage(),
