@@ -1,82 +1,92 @@
-import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:project1/home_stack_cat.dart';
 import 'package:project1/productcontainer.dart';
+import 'package:project1/cart_page.dart';
 
 class HomeScreen extends StatefulWidget {
-  const new({super.key});
+  final String? profileImage;
+  final String? userName;
+
+  const HomeScreen({super.key, this.profileImage, this.userName});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List productData =[
-    {'name' : 'Cat Food',
+  List productData = [
+    {
+      'name': 'Cat Food',
       'assetimg': 'assets/images/con_1.png',
-      'Price': '\$ 3.99'
+      'Price': '\$ 3.99',
     },
-    {'name' : 'Cat Food',
+    {
+      'name': 'Cat Food',
       'assetimg': 'assets/images/con_2.png',
-      'Price': '\$ 3.99'
+      'Price': '\$ 3.99',
     },
-    {'name' : 'Cat Food',
+    {
+      'name': 'Cat Food',
       'assetimg': 'assets/images/con_3.png',
-      'Price': '\$ 3.99'
+      'Price': '\$ 3.99',
     },
-    {'name' : 'Cat Food',
+    {
+      'name': 'Cat Food',
       'assetimg': 'assets/images/con_4.png',
-      'Price': '\$ 3.99'
+      'Price': '\$ 3.99',
     },
-    {'name' : 'Cat Food',
+    {
+      'name': 'Cat Food',
       'assetimg': 'assets/images/con_5.png',
-      'Price': '\$ 3.99'
+      'Price': '\$ 3.99',
     },
-    {'name' : 'Cat Food',
+    {
+      'name': 'Cat Food',
       'assetimg': 'assets/images/con_6.png',
-      'Price': '\$ 3.99'
+      'Price': '\$ 3.99',
     },
-    {'name' : 'Cat Food',
+    {
+      'name': 'Cat Food',
       'assetimg': 'assets/images/con_7.png',
-      'Price': '\$ 3.99'
+      'Price': '\$ 3.99',
     },
-    {'name' : 'Cat Food',
+    {
+      'name': 'Cat Food',
       'assetimg': 'assets/images/con_8.png',
-      'Price': '\$ 3.99'
+      'Price': '\$ 3.99',
     },
-    {'name' : 'Cat Food',
+    {
+      'name': 'Cat Food',
       'assetimg': 'assets/images/con_9.png',
-      'Price': '\$ 3.99'
+      'Price': '\$ 3.99',
     },
-    {'name' : 'Cat Food',
+    {
+      'name': 'Cat Food',
       'assetimg': 'assets/images/con_10.png',
-      'Price': '\$ 3.99'
-    }
-
+      'Price': '\$ 3.99',
+    },
   ];
- 
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: Container(
-          height: double.infinity,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-              colors: [
-                const Color.fromARGB(255, 253, 255, 136),
-                const Color.fromARGB(255, 255, 255, 255),
-              ],
-            ),
+    final height = MediaQuery.sizeOf(context).height;
+    return Scaffold(
+      body: Container(
+        height: height,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topRight,
+            end: Alignment.bottomLeft,
+            colors: [
+              const Color.fromARGB(255, 253, 255, 136),
+              const Color.fromARGB(255, 255, 255, 255),
+            ],
           ),
+        ),
+        child: SafeArea(
           child: SingleChildScrollView(
             child: Column(
               children: [
-                SizedBox(height: 5),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -87,9 +97,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             padding: const EdgeInsets.all(8.0),
                             child: CircleAvatar(
                               radius: 25,
-                              backgroundImage: AssetImage(
-                                'assets/images/profile.jpeg',
-                              ),
+                              backgroundImage: widget.profileImage != null
+                                  ? AssetImage(widget.profileImage!)
+                                  : null,
                             ),
                           ),
                           Column(
@@ -100,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 style: TextStyle(fontSize: 20),
                               ),
                               Text(
-                                'Tajmil J',
+                                widget.userName ?? '',
                                 style: TextStyle(
                                   color: const Color.fromARGB(
                                     255,
@@ -130,18 +140,21 @@ class _HomeScreenState extends State<HomeScreen> {
                             color: const Color.fromARGB(255, 202, 167, 144),
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(right: 10, left: 10),
-                          child: Container(
-                            height: 50,
-                            width: 50,
-                            decoration: BoxDecoration(
-                              color: const Color.fromARGB(255, 250, 244, 224),
-                              borderRadius: BorderRadius.circular(25),
-                            ),
-                            child: Icon(
-                              Icons.shopping_bag_outlined,
-                              color: const Color.fromARGB(255, 202, 167, 144),
+                        GestureDetector(
+                          onTap: () {},
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 10, left: 10),
+                            child: Container(
+                              height: 50,
+                              width: 50,
+                              decoration: BoxDecoration(
+                                color: const Color.fromARGB(255, 250, 244, 224),
+                                borderRadius: BorderRadius.circular(25),
+                              ),
+                              child: const Icon(
+                                Icons.shopping_bag_outlined,
+                                color: Color.fromARGB(255, 202, 167, 144),
+                              ),
                             ),
                           ),
                         ),
@@ -341,12 +354,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 SingleChildScrollView(
                   child: Column(
                     children: [
-                      // ... your treat chips and "Popular Products" row ...
                       ListView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: productData.length,
-                        itemBuilder: (context,index) {
+                        itemBuilder: (context, index) {
                           return ProductContainer(
                             name: productData[index]['name'],
                             assetimg: productData[index]['assetimg'],
@@ -357,6 +369,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                 ),
+                SizedBox(height: 50),
               ],
             ),
           ),

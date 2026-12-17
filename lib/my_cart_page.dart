@@ -1,11 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:project1/cart_page.dart';
 import 'package:project1/delivery_page.dart';
 import 'package:project1/payment_page.dart';
 
 class MyCartPage extends StatefulWidget {
-  const MyCartPage({super.key, required this.title_text});
+  const MyCartPage({super.key,
+  required this.title_text, 
+  this.name,
+    this.assetimg,
+   this.Price,});
   final String title_text;
+  final String ?name;
+  final String ?assetimg;
+  final String ?Price;
   @override
   State<MyCartPage> createState() => _MyCartPageState();
 }
@@ -54,7 +61,7 @@ class _MyCartPageState extends State<MyCartPage> {
               physics: NeverScrollableScrollPhysics(),
               children: 
             [
-              CartPage(),
+              CartPage(name: '',assetimg: '',Price: '',),
               DeliveryPage(),
               PaymentPage()
             ])

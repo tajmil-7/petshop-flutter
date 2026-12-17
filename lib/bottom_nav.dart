@@ -1,22 +1,39 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:project1/category_page.dart';
 import 'package:project1/home_screen.dart';
 import 'package:project1/my_cart_page.dart';
+import 'package:project1/profile_page.dart';
 
 class BottomNav extends StatefulWidget {
-  const BottomNav({super.key});
-
+  const BottomNav({super.key, this.name, this.assetimg, this.Price});
+  final String? name;
+  final String? assetimg;
+  final String? Price;
   @override
   State<BottomNav> createState() => _BottomNavState();
 }
 
 class _BottomNavState extends State<BottomNav> {
-  List<Widget> pages = [
-    HomeScreen(),
-    CategoryPage(),
-    MyCartPage(title_text: 'cart'),
-    Center(child: Text('profile')),
-  ];
+  late final List<Widget> pages;
+
+  @override
+  void initState() {
+    super.initState();
+    pages = [
+      HomeScreen(
+        profileImage: 'assets/images/profile.jpeg',
+        userName: 'Tajmil J',
+      ),
+      CategoryPage(),
+      MyCartPage(
+        title_text: 'cart',
+        name: widget.name,
+        assetimg: widget.assetimg,
+        Price: widget.Price,
+      ),
+      ProfilePage(),
+    ];
+  }
 
   List<NavItems> navItems = [
     NavItems(
@@ -100,6 +117,7 @@ class _BottomNavState extends State<BottomNav> {
             },
             child: Container(
               height: 60,
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(25),
                 color: isSelected ? Colors.green : Colors.transparent,

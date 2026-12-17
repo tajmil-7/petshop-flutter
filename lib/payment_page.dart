@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PaymentPage extends StatefulWidget {
   const new({super.key});
@@ -10,6 +10,6 @@ class PaymentPage extends StatefulWidget {
 class _PaymentPageState extends State<PaymentPage> {
   @override
   Widget build(BuildContext context) {
-return SafeArea(child: Center(child: Container(child: Text('Payment page'),)));
+return SafeArea(child: Center(child: Text('Payment page')));
   }
 }

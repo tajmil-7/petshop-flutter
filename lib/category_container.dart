@@ -1,10 +1,9 @@
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CategoryContainer extends StatefulWidget {
   final String img_source;
   final String category_representation;
-  new({
+  const new({
     super.key,
     required this.img_source,
     required this.category_representation,
@@ -21,23 +20,35 @@ class _CategoryContainerState extends State<CategoryContainer> {
     final width = MediaQuery.sizeOf(context).width;
     return Container(
       decoration: BoxDecoration(
-        color: Colors.amberAccent,
+        color: const Color.fromARGB(255, 240, 238, 233),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Column(
-        children: [
-          Container(
-            margin: EdgeInsets.only(top: 5),
-            height: 130,
-            width: width / 2,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(30)),
-            child: Image.asset(widget.img_source),
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: BoxBorder.all(color: Colors.black),
           ),
-          Padding(
-            padding: EdgeInsetsGeometry.all(8.0),
-            child: Text(widget.category_representation),
+          child: Column(
+            children: [
+              Container(
+                margin: EdgeInsets.only(top: 5),
+                height: 130,
+                width: width / 2,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Image.asset(widget.img_source),
+              ),
+              Padding(
+                padding: EdgeInsetsGeometry.all(8.0),
+                child: Text(widget.category_representation),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

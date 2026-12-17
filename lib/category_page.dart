@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:project1/category_container.dart';
 import 'package:project1/own_search_bar.dart';
 
@@ -11,24 +10,61 @@ class CategoryPage extends StatefulWidget {
 }
 
 class _CategoryPageState extends State<CategoryPage> {
+  List categoryData = [
+    {
+      'img_source': 'assets/images/category_alerg_sensitive.png',
+      'category_representation': 'Alergy & Sensitive',
+    },
+    {
+      'img_source': 'assets/images/category_care.png',
+      'category_representation': 'Best Care',
+    },
+    {
+      'img_source': 'assets/images/category_catfood.png',
+      'category_representation': 'Cat Food',
+    },
+    {
+      'img_source': 'assets/images/category_dogfood.png',
+      'category_representation': 'Dog Food',
+    },
+    {
+      'img_source': 'assets/images/category_feed.png',
+      'category_representation': 'Pet Snacks',
+    },
+    {
+      'img_source': 'assets/images/category_safty_care.png',
+      'category_representation': 'Safety & Daily Care',
+    },
+    {
+      'img_source': 'assets/images/category_special_offers.png',
+      'category_representation': 'Special Offers & Discounts',
+    },
+    {
+      'img_source': 'assets/images/category_vet.png',
+      'category_representation': 'Veterinary Care & Health',
+    },
+  ];
+  List get col1categ => categoryData.sublist(0, (categoryData.length ~/ 2));
+  List get col2categ =>
+      categoryData.sublist((categoryData.length ~/ 2), categoryData.length);
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SafeArea(
-        child: Scaffold(
-          body: SingleChildScrollView(
-            child: Container(
-                decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topRight,
-                  end: Alignment.bottomLeft,
-                  colors: [
-                    const Color.fromARGB(255, 253, 255, 136),
-                    const Color.fromARGB(255, 255, 255, 255),
-                  ],
-                ),
-              ),
+      home: Scaffold(
+        body: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+              colors: [
+                const Color.fromARGB(255, 253, 255, 136),
+                const Color.fromARGB(255, 255, 255, 255),
+              ],
+            ),
+          ),
+          child: SafeArea(
+            child: SingleChildScrollView(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
@@ -97,54 +133,62 @@ class _CategoryPageState extends State<CategoryPage> {
                     child: OwnSearchBar(),
                   ),
                   Row(
-                    
                     children: [
-                      CategoryContainer(
-                        img_source: 'assets/images/category_dogfood.png',
-                        category_representation: 'dogfood',
+                      Expanded(
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: categoryData.length ~/ 2,
+                                itemBuilder: (context, index) {
+                                  return Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: CategoryContainer(
+                                      img_source:
+                                          col1categ[index]['img_source'],
+                                      category_representation:
+                                          col1categ[index]['category_representation'],
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      CategoryContainer(
-                        img_source: 'assets/images/category_dogfood.png',
-                        category_representation: 'dogfood',
+                      Expanded(
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: categoryData.length ~/ 2,
+                                itemBuilder: (context, index) {
+                                  return Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 6,
+                                    ),
+                                    child: CategoryContainer(
+                                      img_source:
+                                          col2categ[index]['img_source'],
+                                      category_representation:
+                                          col2categ[index]['category_representation'],
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
-                  Row(
-                    children: [
-                      CategoryContainer(
-                        img_source: 'assets/images/category_dogfood.png',
-                        category_representation: 'dogfood',
-                      ),
-                      CategoryContainer(
-                        img_source: 'assets/images/category_dogfood.png',
-                        category_representation: 'dogfood',
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      CategoryContainer(
-                        img_source: 'assets/images/category_dogfood.png',
-                        category_representation: 'dogfood',
-                      ),
-                      CategoryContainer(
-                        img_source: 'assets/images/category_dogfood.png',
-                        category_representation: 'dogfood',
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      CategoryContainer(
-                        img_source: 'assets/images/category_dogfood.png',
-                        category_representation: 'dogfood',
-                      ),
-                      CategoryContainer(
-                        img_source: 'assets/images/category_dogfood.png',
-                        category_representation: 'dogfood',
-                      ),
-                    ],
-                  ),
+                  SizedBox(height: 50),
                 ],
               ),
             ),

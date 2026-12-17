@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DeliveryPage extends StatefulWidget {
   const new({super.key});
@@ -10,6 +10,6 @@ class DeliveryPage extends StatefulWidget {
 class _DeliveryPageState extends State<DeliveryPage> {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(child: Center(child: Container(child: Text(' Delivery page'),)));
+    return SafeArea(child: Center(child: Text(' Delivery page')));
   }
 }

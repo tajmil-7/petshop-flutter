@@ -1,5 +1,4 @@
-import 'package:flutter/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:project1/cat_stack_body.dart';
 
 class HomeStackCat extends StatefulWidget {

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:project1/cart_page.dart';
 
 class ProductContainer extends StatefulWidget {
-  new({
+  const new({
     super.key,
     required this.name,
     required this.assetimg,
@@ -24,7 +24,7 @@ class _ProductContainerState extends State<ProductContainer> {
     return Padding(
       padding: const EdgeInsets.all(10.0),
       child: Container(
-        height: height / 2,
+        height: 350,
         width: width / 2,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
@@ -41,6 +41,7 @@ class _ProductContainerState extends State<ProductContainer> {
                     padding: const EdgeInsets.all(15.0),
                     child: Container(
                       height: 200,
+                      width: width,
                       decoration: BoxDecoration(
                         color: const Color.fromARGB(255, 236, 232, 232),
 
@@ -85,6 +86,7 @@ class _ProductContainerState extends State<ProductContainer> {
               bottom: 8,
               right: 15,
               child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onTap: () => {},
                 child: Container(
                   height: 40,
