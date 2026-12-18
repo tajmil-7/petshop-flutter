@@ -7,8 +7,8 @@ class CartContainer extends StatefulWidget {
     required this.assetimg,
     required this.Price,
   });
-  final String  name;
-  final String  assetimg;
+  final String name;
+  final String assetimg;
   final String Price;
 
   @override
@@ -92,6 +92,7 @@ class _ProductContainerState extends State<CartContainer> {
                     padding: const EdgeInsets.all(15.0),
                     child: Container(
                       height: 200,
+                      width: width,
                       decoration: BoxDecoration(
                         color: const Color.fromARGB(255, 236, 232, 232),
 

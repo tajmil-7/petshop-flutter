@@ -76,7 +76,7 @@ class _CartPageState extends State<CartPage> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            CartContainer(name: widget.name,assetimg: widget.assetimg,Price: widget.Price,),
+            CartContainer(name: widget.name,assetimg: "assets/images/con_10.png",Price: widget.Price,),
                       
             Padding(
               padding: const EdgeInsets.all(8.0),

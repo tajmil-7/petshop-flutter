@@ -1,3 +1,4 @@
+import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:project1/category_page.dart';
 import 'package:project1/home_screen.dart';
@@ -46,14 +47,14 @@ class _BottomNavState extends State<BottomNav> {
     NavItems(
       title: "Categories",
       activeColor: Colors.white,
-      icon: Icons.category,
+      icon: Symbols.ad_group ,
       nonActiveColor: const Color.fromARGB(255, 104, 101, 101),
     ),
 
     NavItems(
-      title: "viewcart",
+      title: "Cart",
       activeColor: Colors.white,
-      icon: Icons.trolley,
+      icon: Icons.shopping_cart_rounded,
       nonActiveColor: const Color.fromARGB(255, 104, 101, 101),
     ),
 
@@ -69,19 +70,21 @@ class _BottomNavState extends State<BottomNav> {
   int selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
       // body: pages[selectedIndex],
       // bottomNavigationBar: bottom(),
       body: Stack(
         children: [
           pages[selectedIndex],
-          Positioned(left: 20, right: 20, bottom: 20, child: bottom()),
+          Positioned(left: 20, right: 20, bottom: 20, child: bottom(width)),
         ],
       ),
     );
   }
 
-  Container bottom() {
+  Container bottom(double width) {
     return Container(
       width: double.infinity,
       height: 60,
@@ -104,44 +107,55 @@ class _BottomNavState extends State<BottomNav> {
       ),
 
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        mainAxisAlignment: .center,
+        mainAxisSize: .max,
         children: List.generate(navItems.length, (i) {
           isSelected = selectedIndex == i;
           final items = navItems[i];
 
-          return GestureDetector(
-            onTap: () {
-              setState(() {
-                selectedIndex = i;
-              });
-            },
-            child: Container(
-              height: 60,
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(25),
-                color: isSelected ? Colors.green : Colors.transparent,
-              ),
+          return Expanded(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                setState(() {
+                  selectedIndex = i;
+                });
+              },
+              child: Container(
+                height: 60,
+                width: width / 4.5,
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  borderRadius: .circular(25),
+                  color: isSelected ? Colors.green : Colors.transparent,
+                ),
 
-              child: Row(
-                children: [
-                  Icon(
-                    items.icon,
-                    color: isSelected
-                        ? items.activeColor
-                        : items.nonActiveColor,
-                  ),
-                  if (isSelected) ...[
-                    Text(
-                      items.title,
-                      style: TextStyle(
-                        color: isSelected
-                            ? items.activeColor
-                            : items.nonActiveColor,
-                      ),
+                child: Row(
+                  mainAxisAlignment: .spaceEvenly,
+                  children: [
+                    Icon(
+                      items.icon,
+                      color: isSelected
+                          ? items.activeColor
+                          : items.nonActiveColor,
                     ),
+                    if (isSelected) ...[
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            items.title,
+                            style: TextStyle(
+                              color: isSelected
+                                  ? items.activeColor
+                                  : items.nonActiveColor,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           );
